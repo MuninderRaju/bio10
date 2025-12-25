@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TET Biology Paper-2 Mock Test - Part 10</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #fff8e1; padding: 20px; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #f57c00, #ffb300); color: white; padding: 25px; text-align: center; }
+        .timer-bar { background: #ffecb3; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #ffe082; position: sticky; top: 0; z-index: 100; }
+        .quiz-body { padding: 25px; }
+        .question-card { margin-bottom: 30px; padding: 20px; border: 1px solid #eee; border-radius: 10px; background: #fff; border-left: 5px solid #f57c00; }
+        .question-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; color: #333; }
+        .option-item label { display: block; padding: 12px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; transition: 0.3s; margin-bottom: 10px; }
+        .option-item label:hover { background: #fff8e1; border-color: #f57c00; }
+        #submit-btn { width: 100%; padding: 15px; background: #f57c00; color: white; border: none; border-radius: 8px; font-size: 1.2rem; cursor: pointer; font-weight: bold; }
+        #result-section { display: none; padding: 30px; text-align: center; }
+        .score-circle { width: 150px; height: 150px; border-radius: 50%; background: #f57c00; color: white; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 20px auto; font-weight: bold; }
+        .review-card { padding: 20px; margin-bottom: 20px; border-radius: 10px; text-align: left; border: 1px solid #ddd; }
+        .correct-card { border-left: 5px solid #28a745; background: #f4fff6; }
+        .wrong-card { border-left: 5px solid #dc3545; background: #fff5f5; }
+        .footer { background: #333; color: white; padding: 25px; text-align: center; font-size: 0.9rem; border-top: 4px solid #f57c00; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>TET Biology Paper-2: Part 10</h1>
+        <p>Environment & Biology Methodology - Final Mock Test (Bilingual)</p>
+    </div>
+
+    <div class="timer-bar">
+        <div id="timer" style="font-weight: bold; color: #f57c00; font-size: 1.2rem;">Time Left: 30:00</div>
+        <div id="q-counter">Questions: 30</div>
+    </div>
+
+    <div class="quiz-body" id="quiz-area">
+        <form id="quizForm">
+            <div id="questions-container"></div>
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Submit Test / ఫలితాలు సమర్పించండి</button>
+        </form>
+    </div>
+
+    <div id="result-section">
+        <h2 style="color: #f57c00;">Course Completed! / కోర్సు పూర్తయింది</h2>
+        <div class="score-circle" id="score-val">0%</div>
+        <p id="marks-summary" style="margin-bottom: 20px; font-size: 1.2rem;"></p>
+        <div id="review-container"></div>
+        <button onclick="location.reload()" style="padding: 10px 20px; cursor:pointer; background:#333; color:white; border:none; border-radius:5px;">Restart Test / మళ్ళీ వ్రాయండి</button>
+    </div>
+
+    <div class="footer">
+        <p style="font-size: 1.1rem; font-weight: bold; margin-bottom: 5px;">A MUNINDER RAJU</p>
+        <p>HM CHINCHOLI B, NIRMAL DIST</p>
+        <p>Email: muninderadluri@gmail.com</p>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        { q: "1. Which organism is at the first trophic level in an ecosystem? | ఆవరణ వ్యవస్థలో మొదటి పోషక స్థాయిలో ఉండే జీవులు ఏవి?", options: ["Carnivores | మాంసాహారులు", "Herbivores | శాకాహారులు", "Producers (Plants) | ఉత్పత్తిదారులు (మొక్కలు)", "Decomposers | విచ్ఛిన్నకారులు"], correct: 2 },
+        { q: "2. The pyramid of energy in an ecosystem is always: | ఆవరణ వ్యవస్థలో శక్తి పిరమిడ్ ఎల్లప్పుడూ ఎలా ఉంటుంది?", options: ["Inverted | తలక్రిందులుగా", "Upright | నిలువుగా/నిటారుగా", "Spindle shaped", "None"], correct: 1 },
+        { q: "3. 'Project Tiger' was launched in India in the year: | భారతదేశంలో 'ప్రాజెక్ట్ టైగర్' ఏ సంవత్సరంలో ప్రారంభమైంది?", options: ["1973 | 1973", "1983", "1993", "2003"], correct: 0 },
+        { q: "4. Which gas is primarily responsible for Global Warming? | భూతాపం (Global Warming) కు ప్రధానంగా కారణమయ్యే వాయువు ఏది?", options: ["Oxygen", "Nitrogen", "Carbon dioxide (CO2) | కార్బన్ డై ఆక్సైడ్", "Argon"], correct: 2 },
+        { q: "5. The accumulation of harmful chemicals like DDT in the food chain is called: | ఆహారపు గొలుసులో DDT వంటి రసాయనాలు పేరుకుపోవడాన్ని ఏమంటారు?", options: ["Eutrophication", "Biological Magnification | జీవ వర్థనం", "Photosynthesis", "Nitrogen fixation"], correct: 1 },
+        { q: "6. Which area is known for high biodiversity and faces a threat of destruction? | జీవవైవిధ్యం ఎక్కువగా ఉండి, వినాశనానికి గురయ్యే ప్రమాదం ఉన్న ప్రాంతాలను ఏమంటారు?", options: ["Biosphere", "Biodiversity Hotspots | జీవవైవిధ్య హాట్ స్పాట్లు", "National Parks", "Sanctuaries"], correct: 1 },
+        { q: "7. Science teaching method that follows the principle 'Learning by Doing' is: | 'చేస్తూ నేర్చుకోవడం' అనే సూత్రంపై ఆధారపడిన బోధనా పద్ధతి ఏది?", options: ["Lecture method", "Project method | ప్రాజెక్ట్ పద్ధతి", "Historical method", "Dictation method"], correct: 1 },
+        { q: "8. The record of endangered species is maintained in: | అంతరించిపోతున్న జీవుల వివరాలను ఏ పుస్తకంలో నమోదు చేస్తారు?", options: ["Blue Data Book", "Red Data Book | రెడ్ డాటా బుక్", "Green Data Book", "Yellow Data Book"], correct: 1 },
+        { q: "9. World Environment Day is celebrated on: | ప్రపంచ పర్యావరణ దినోత్సవం ఎప్పుడు జరుపుకుంటారు?", options: ["June 5 | జూన్ 5", "April 22", "September 16", "December 1"], correct: 0 },
+        { q: "10. Which is the best method for teaching Biology to develop scientific attitude? | శాస్త్రీయ దృక్పథాన్ని పెంపొందించడానికి బయాలజీ బోధనలో ఉత్తమ పద్ధతి ఏది?", options: ["Lecture method", "Heuristic / Discovery method | అన్వేషణ పద్ధతి", "Textbook method", "Storytelling"], correct: 1 },
+        { q: "11. 'Ecosystem' term was coined by: | 'Ecosystem' (ఆవరణ వ్యవస్థ) అనే పదాన్ని మొదటగా వాడింది ఎవరు?", options: ["Charles Darwin", "A.G. Tansley | టాన్ స్లే", "E.P. Odum", "Aristotle"], correct: 1 },
+        { q: "12. In an ecological pyramid, which level has the maximum number of organisms? | సంఖ్యా పిరమిడ్ లో ఏ స్థాయిలో జీవుల సంఖ్య గరిష్టంగా ఉంటుంది?", options: ["Producers | ఉత్పత్తిదారులు", "Primary consumers", "Secondary consumers", "Tertiary consumers"], correct: 0 },
+        { q: "13. What is the role of 'Evaluation' in teaching? | బోధనలో 'మూల్యాంకనం' యొక్క పాత్ర ఏమిటి?", options: ["To punish students", "To measure learning outcomes | అభ్యసన ఫలితాలను అంచనా వేయడం", "To increase marks", "To complete syllabus"], correct: 1 },
+        { q: "14. Which layer of the atmosphere protects us from UV rays? | అతినీలలోహిత కిరణాల నుండి మనల్ని రక్షించే వాతావరణ పొర ఏది?", options: ["Troposphere", "Stratosphere (Ozone) | స్ట్రాటోస్పియర్ (ఓజోన్)", "Mesosphere", "Exosphere"], correct: 1 },
+        { q: "15. The 3R's to save the environment are: | పర్యావరణాన్ని రక్షించడానికి 3R సూత్రాలు ఏవి?", options: ["Read, Register, Recall", "Reduce, Reuse, Recycle | తగ్గించడం, తిరిగి వాడటం, రీసైకిల్", "Run, Rest, Recover", "None"], correct: 1 },
+        { q: "16. Formative Assessment (FA) is used for: | నిర్మాణాత్మక మూల్యాంకనం దేనికి ఉపయోగపడుతుంది?", options: ["Year end exams", "Ongoing feedback during teaching | బోధన మధ్యలో ఇచ్చే ఫీడ్ బ్యాక్", "Ranking students", "Giving degrees"], correct: 1 },
+        { q: "17. Chipko movement was started to protect: | చిప్కో ఉద్యమం దేనిని రక్షించడానికి ప్రారంభమైంది?", options: ["Animals", "Water", "Trees/Forests | అడవులు/చెట్లు", "Soil"], correct: 2 },
+        { q: "18. Cognitive domain of Bloom's Taxonomy deals with: | బ్లూమ్స్ వర్గీకరణలోని జ్ఞానాత్మక రంగం దేనికి సంబంధించింది?", options: ["Feelings", "Physical skills", "Knowledge & Intelligence | జ్ఞానం & మేధస్సు", "Attitudes"], correct: 2 },
+        { q: "19. Which is a non-renewable source of energy? | పునరుద్ధరించలేని శక్తి వనరు ఏది?", options: ["Solar energy", "Wind energy", "Coal | బొగ్గు", "Tidal energy"], correct: 2 },
+        { q: "20. Scientific method starts with: | శాస్త్రీయ పద్ధతి దేనితో ప్రారంభమవుతుంది?", options: ["Conclusion", "Observation | పరిశీలన", "Hypothesis", "Experiment"], correct: 1 },
+        { q: "21. Minamata disease is caused by pollution of: | మినిమెటా వ్యాధి దేని కాలుష్యం వల్ల వస్తుంది?", options: ["Lead", "Mercury | పాదరసం", "Cadmium", "Arsenic"], correct: 1 },
+        { q: "22. The most effective TLM (Teaching Learning Material) in Biology is: | జీవశాస్త్ర బోధనలో అత్యంత ప్రభావవంతమైన బోధనోపకరణం?", options: ["Blackboard", "Charts", "Real specimens | అసలైన నమూనాలు", "Radio"], correct: 2 },
+        { q: "23. Food web represents: | ఆహార జాలకం దేనిని సూచిస్తుంది?", options: ["Single pathway of energy", "Interconnected food chains | పెనవేసుకున్న ఆహార గొలుసులు", "Only producers", "None"], correct: 1 },
+        { q: "24. CCE stands for: | CCE అనగా పూర్తి రూపం?", options: ["Common Core Evaluation", "Continuous and Comprehensive Evaluation | నిరంతర సమగ్ర మూల్యాంకనం", "Central College Education", "None"], correct: 1 },
+        { q: "25. Which ecosystem is called 'Lungs of the World'? | ఏ ఆవరణ వ్యవస్థను 'ప్రపంచ ఊపిరితిత్తులు' అని పిలుస్తారు?", options: ["Deserts", "Amazon Rainforests | అమెజాన్ వర్షాధార అడవులు", "Oceans", "Grasslands"], correct: 1 },
+        { q: "26. Summative Assessment (SA) is conducted at: | సంగ్రహణాత్మక మూల్యాంకనం ఎప్పుడు నిర్వహిస్తారు?", options: ["Beginning of unit", "Middle of lesson", "End of term/year | టర్మ్ లేదా సంవత్సరం చివరలో", "Every day"], correct: 2 },
+        { q: "27. Deforestation leads to: | అడవుల నరికివేత వల్ల ఏమి జరుగుతుంది?", options: ["Increased rainfall", "Soil erosion | నేల కోత", "Increased oxygen", "Lower temperature"], correct: 1 },
+        { q: "28. Inductive method moves from: | ఆగమన పద్ధతి (Inductive method) ఎలా సాగుతుంది?", options: ["General to Specific", "Specific to General | ప్రత్యేక అంశాల నుండి సాధారణీకరణ వైపు", "Complex to Simple", "None"], correct: 1 },
+        { q: "29. The main aim of teaching Science is to develop: | సైన్స్ బోధన యొక్క ప్రధాన ఉద్దేశ్యం ఏమిటి?", options: ["Memory", "Scientific Temper | శాస్త్రీయ దృక్పథం", "Exam score", "Rote learning"], correct: 1 },
+        { q: "30. Eutrophication leads to the death of fish due to: | యూట్రోఫికేషన్ వల్ల చేపలు చనిపోవడానికి కారణం?", options: ["Increased oxygen", "Depletion of dissolved oxygen | కరిగిన ఆక్సిజన్ తగ్గిపోవడం", "Lack of food", "High temperature"], correct: 1 }
+    ];
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        questions.forEach((q, index) => {
+            let optionsHtml = q.options.map((opt, i) => `
+                <div class="option-item">
+                    <label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>
+                </div>
+            `).join('');
+            container.innerHTML += `<div class="question-card"><div class="question-text">${q.q}</div>${optionsHtml}</div>`;
+        });
+    }
+
+    function submitQuiz() {
+        let score = 0;
+        let reviewHtml = "";
+        questions.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const userAns = selected ? parseInt(selected.value) : -1;
+            const isCorrect = userAns === q.correct;
+            if (isCorrect) score++;
+            reviewHtml += `<div class="review-card ${isCorrect ? 'correct-card' : 'wrong-card'}">
+                <p><strong>Question ${index + 1}:</strong> ${q.q}</p>
+                <p>Your Answer: ${userAns === -1 ? 'Not Answered' : q.options[userAns]}</p>
+                ${!isCorrect ? `<p style="color:green; font-weight:bold;">Correct Answer: ${q.options[q.correct]}</p>` : ''}
+            </div>`;
+        });
+        document.getElementById('quiz-area').style.display = 'none';
+        document.getElementById('result-section').style.display = 'block';
+        document.getElementById('score-val').innerText = `${((score/30)*100).toFixed(1)}%`;
+        document.getElementById('marks-summary').innerText = `You scored ${score} out of 30 / మీరు 30 కి ${score} మార్కులు సాధించారు.`;
+        document.getElementById('review-container').innerHTML = reviewHtml;
+        window.scrollTo(0,0);
+    }
+    window.onload = renderQuestions;
+</script>
+</body>
+</html>
